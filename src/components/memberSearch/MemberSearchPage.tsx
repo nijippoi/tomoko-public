@@ -1123,7 +1123,7 @@ function MemberSearchColorInline({ row }: { row: MemberSearchRow }) {
                             <span
                                 className="inline-block h-3 w-3 shrink-0 border border-slate-500 align-middle"
                                 style={{ backgroundColor: normalizeHexColor(color.colorCode) }}
-                                title={normalizeHexColor(color.colorCode)}
+                                title={color.colorCode}
                                 aria-hidden="true"
                                 onDoubleClick={() => { navigator.clipboard.writeText(normalizeHexColor(color.colorCode)); }}
                             />
@@ -1160,7 +1160,7 @@ function MemberSearchColorDisplay({
                         <span
                             className="h-3.5 w-3.5 shrink-0 border border-slate-500"
                             style={{ backgroundColor: normalizeHexColor(color.colorCode) }}
-                            title={normalizeHexColor(color.colorCode)}
+                            title={color.colorCode}
                             aria-hidden="true"
                             onDoubleClick={() => { navigator.clipboard.writeText(normalizeHexColor(color.colorCode)); }}
                         />

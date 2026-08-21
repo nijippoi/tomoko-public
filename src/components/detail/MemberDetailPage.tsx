@@ -232,7 +232,7 @@ export function MemberDetailPage({
                                     <span
                                         className="h-6 w-6 rounded-none border-2 border-gray-800"
                                         style={{ backgroundColor: normalizeHexColor(row.colorCode) }}
-                                        title={normalizeHexColor(row.colorCode)}
+                                        title={row.colorCode}
                                         aria-label={`カラーサンプル ${row.colorCode}`}
                                         onDoubleClick={() => { navigator.clipboard.writeText(normalizeHexColor(row.colorCode)); }}
                                     />
