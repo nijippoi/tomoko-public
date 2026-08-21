@@ -39,6 +39,7 @@ import type {
     GroupMembershipRow,
     SetlistSearchDb,
 } from "../../lib/setlistSearchDb/types";
+import { normalizeHexColor } from "../../lib/memberColors";
 
 type MemberDetailPageProps = {
     db: SetlistSearchDb;
@@ -230,13 +231,10 @@ export function MemberDetailPage({
                                 <div className="flex shrink-0 items-center">
                                     <span
                                         className="h-6 w-6 rounded-none border-2 border-gray-800"
-                                        style={{
-                                            backgroundColor: normalizeHexColor(
-                                                row.colorCode,
-                                            ),
-                                        }}
-                                        title={row.colorCode}
+                                        style={{ backgroundColor: normalizeHexColor(row.colorCode) }}
+                                        title={normalizeHexColor(row.colorCode)}
                                         aria-label={`カラーサンプル ${row.colorCode}`}
+                                        onDoubleClick={() => { navigator.clipboard.writeText(normalizeHexColor(row.colorCode)); }}
                                     />
                                 </div>
                             </li>
@@ -450,11 +448,6 @@ export function MemberDetailPage({
             ) : null}
         </div>
     );
-}
-
-function normalizeHexColor(value: string): string {
-    const color = value.trim();
-    return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(color) ? color : "#94a3b8";
 }
 
 function buildColorLineGradient(colors: string[]): string {

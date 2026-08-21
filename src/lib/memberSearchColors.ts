@@ -23,8 +23,3 @@ export const pickDisplayMemberColors = (colors: MemberSearchColor[]): MemberSear
             return true;
         });
 };
-
-export const normalizeHexColor = (value: string): string => {
-    const color = value.trim();
-    return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(color) ? color : "#94a3b8";
-};
